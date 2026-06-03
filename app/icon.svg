@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nani's Nook">
+  <circle cx="32" cy="32" r="32" fill="#8e9a7c"/>
+  <g transform="translate(32 33.5) scale(1.1) translate(-32 -33.5)">
+    <g stroke="#55603f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="19.5" cy="25" r="4.6" fill="#faf6f0"/>
+      <circle cx="44.5" cy="25" r="4.6" fill="#faf6f0"/>
+      <path fill="#faf6f0" d="M22 22 Q32 26.5 42 22 L40 31 L52 50 Q45.3 55 38.7 50 Q32 55 25.3 50 Q18.7 55 12 50 L24 31 Z"/>
+      <path d="M24 31 Q32 33.5 40 31"/>
+    </g>
+    <g fill="#55603f">
+      <circle cx="32" cy="38.5" r="1.05"/>
+      <circle cx="26.5" cy="41.5" r="1.05"/>
+      <circle cx="37.5" cy="41.5" r="1.05"/>
+    </g>
+  </g>
+</svg>

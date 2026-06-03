@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Force a light theme across the whole app, regardless of OS preference. */
+:root {
+  color-scheme: light;
+
+  /* --- Nani's Nook palette ---
+     Cream backgrounds, sage/olive primary, dusty-pink secondary, soft charcoal
+     text. Raw brand swatches (sage, pink, cream) are exposed for ad-hoc use;
+     the semantic tokens below are what the UI actually consumes. */
+  --sage: #8e9a7c;
+  --sage-deep: #7a8568;
+  --sage-light: #a8b19a;
+  --pink: #d9b8b8;
+  --pink-light: #e8d5d5;
+  --cream: #faf6f0;
+
+  --background: #faf6f0; /* cream / off-white */
+  --foreground: #463f3a; /* soft warm charcoal (not pure black) */
+  --surface: #fffdfa; /* warm white — header, footer, cards */
+  --surface-muted: #f1eae0; /* warm muted — hovers, tiles, image wells */
+  --card: #fffdfa;
+  --border: #e7ded1; /* soft warm border */
+  --input: #d8ccba;
+  --muted: #8c8378; /* taupe — secondary text */
+
+  /* Primary = sage/olive green with white text on solid fills. */
+  --primary: #7f8b68;
+  --primary-foreground: #fffdfa;
+  --primary-hover: #6e7a58;
+
+  /* Secondary = dusty pink / mauve. */
+  --secondary: #d9b8b8;
+  --secondary-foreground: #5a4a4a;
+  --accent: #e8d5d5; /* light mauve accent surface */
+
+  /* Sale / promo accent = dusty rose (softer than an alarm red). */
+  --sale: #b97f84;
+  --sale-foreground: #fffdfa;
+
+  /* Status colors kept for genuine feedback / errors. */
+  --danger: #c2545b;
+  --danger-foreground: #fffdfa;
+  --success: #5f8a5f;
+  --warning: #c08a3e;
+  --ring: #7f8b68;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-sale: var(--sale);
+  --color-sale-foreground: var(--sale-foreground);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-pink: var(--pink);
+  --color-pink-light: var(--pink-light);
+  --color-cream: var(--cream);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-great-vibes), "Segoe Script", "Brush Script MT", cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Storefront headings are set in the elegant display serif (Playfair Display),
+   paired with the clean Nunito body. Scoped to `.storefront` so the admin panel
+   keeps its neutral sans-serif headings. */
+.storefront :is(h1, h2, h3) {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+/* --- Animations --- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Marquee track holds two identical copies, so -50% loops seamlessly. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-in { animation: fade-in 0.2s ease-out; }
+.animate-slide-in-right { animation: slide-in-right 0.25s ease-out; }
+.animate-slide-in-left { animation: slide-in-left 0.25s ease-out; }
+.animate-slide-in-up { animation: slide-in-up 0.2s ease-out; }
+.animate-scale-in { animation: scale-in 0.15s ease-out; }
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .animate-slide-in-up,
+  .animate-scale-in,
+  .animate-marquee {
+    animation: none;
+  }
+}
